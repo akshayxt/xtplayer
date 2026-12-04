@@ -25,6 +25,7 @@ export type Database = {
           user_id: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           channel_title?: string | null
           duration?: string | null
@@ -60,6 +61,7 @@ export type Database = {
           user_id: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           channel_title?: string | null
           duration?: string | null
@@ -98,6 +100,7 @@ export type Database = {
           title: string
           video_id: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
           channel_title?: string | null
@@ -141,6 +144,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -173,6 +177,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -203,6 +208,7 @@ export type Database = {
           session_id: string
           timestamp: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -244,6 +250,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           device_id: string
           display_name?: string | null
@@ -295,6 +302,7 @@ export type Database = {
           sync_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_position?: number | null
@@ -335,6 +343,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
