@@ -234,11 +234,11 @@ export const AudioPlayerProvider = ({ children }: { children: ReactNode }) => {
   
   const playerRef = useRef<YTPlayer | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null); // For direct audio streaming
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const playNextRef = useRef<() => void>(() => {});
   const skipDataRef = useRef<Map<string, number>>(new Map());
   const apiKeyRef = useRef<string>('');
-  const preloadTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const preloadTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const previousVolumeRef = useRef<number>(DEFAULT_VOLUME);
   const isDirectAudioRef = useRef<boolean>(false); // Track if using direct audio
 

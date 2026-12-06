@@ -18,8 +18,8 @@ const YTMusicSearchNew = ({ searchQuery, onSearchChange }: YTMusicSearchNewProps
   const [selectedArtist, setSelectedArtist] = useState<{ name: string; channelId?: string } | null>(null);
   const { search, getSuggestions, toVideoFormat } = useYTMusicAPI();
   const { play, currentVideo, isPlaying, setPlaylist } = useAudioPlayer();
-  const searchTimeoutRef = useRef<NodeJS.Timeout>();
-  const suggestTimeoutRef = useRef<NodeJS.Timeout>();
+  const searchTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const suggestTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   // Fetch live suggestions as user types
   const fetchLiveSuggestions = useCallback(async (query: string) => {

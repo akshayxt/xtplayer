@@ -62,7 +62,7 @@ export const MusicSyncProvider = ({ children }: { children: React.ReactNode }) =
   } = useAudioPlayer();
 
   const [isSyncActive, setIsSyncActive] = useState(false);
-  const driftCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const driftCheckIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const lastBroadcastRef = useRef<number>(0);
   const isProcessingEventRef = useRef<boolean>(false);
 

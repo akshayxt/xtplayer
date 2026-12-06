@@ -122,8 +122,8 @@ export const useMusicSyncAdvanced = () => {
   
   // Refs for realtime
   const channelRef = useRef<RealtimeChannel | null>(null);
-  const heartbeatIntervalRef = useRef<NodeJS.Timeout | null>(null);
-  const driftCheckIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const heartbeatIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const driftCheckIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const syncEventCallbackRef = useRef<((event: SyncEvent) => void) | null>(null);
   const serverTimeOffsetRef = useRef<number>(0);
   const latencyRef = useRef<number>(50);
