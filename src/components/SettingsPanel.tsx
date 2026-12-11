@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Key, Eye, EyeOff, Check, AlertCircle, Palette, User, LogOut } from 'lucide-react';
+import { Key, Eye, EyeOff, Check, AlertCircle, Palette, User, LogOut, Copy, BookOpen } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -19,8 +20,9 @@ interface SettingsPanelProps {
 
 const SettingsPanel = ({ onClose }: SettingsPanelProps) => {
   const { apiKey, setApiKey, isApiKeySet } = useApiKey();
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, session, signOut } = useAuth();
   const { mode } = useAppMode();
+  const navigate = useNavigate();
   const [localKey, setLocalKey] = useState(apiKey);
   const [showKey, setShowKey] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
@@ -52,6 +54,26 @@ const SettingsPanel = ({ onClose }: SettingsPanelProps) => {
       title: 'Signed Out',
       description: 'You have been signed out successfully.',
     });
+  };
+
+  const handleCopyApiToken = async () => {
+    const token = session?.access_token;
+    if (!token) {
+      toast({ title: 'Sign in required', description: 'Sign in to copy your XTPlayer account token.', variant: 'destructive' });
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(token);
+      toast({ title: 'API token copied', description: 'This account token expires with your sign-in session. Keep it private.' });
+    } catch {
+      toast({ title: 'Could not copy token', description: 'Your browser blocked clipboard access. Check browser permissions and try again.', variant: 'destructive' });
+    }
+  };
+
+  const openApiDocumentation = () => {
+    onClose();
+    navigate('/docs');
   };
 
   return (
@@ -103,6 +125,30 @@ const SettingsPanel = ({ onClose }: SettingsPanelProps) => {
             </Button>
           </div>
         )}
+      </div>
+
+      <Separator />
+
+      {/* Developer Access */}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2 text-foreground">
+          <BookOpen className="h-5 w-5 text-primary" />
+          <h3 className="font-semibold">Developer</h3>
+        </div>
+        <div className="space-y-3 rounded-xl border border-border/50 bg-secondary/50 p-4">
+          <p className="text-sm text-muted-foreground">
+            The Music API uses your current XTPlayer account token for private playlists and history. It is temporary, not a permanent API key.
+          </p>
+          <Button className="w-full btn-press" onClick={handleCopyApiToken} disabled={!session?.access_token}>
+            <Copy className="mr-2 h-4 w-4" />
+            Copy API Token
+          </Button>
+          {!user && <p className="text-xs text-muted-foreground">Sign in to copy your account token.</p>}
+        </div>
+        <Button variant="outline" className="w-full justify-start" onClick={openApiDocumentation}>
+          <BookOpen className="mr-2 h-4 w-4" />
+          API Documentation
+        </Button>
       </div>
 
       <Separator />

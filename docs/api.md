@@ -15,13 +15,15 @@ This API exposes XTPlayer's Jamendo-backed catalog and each signed-in user's own
 
 Set `XTPLAYER_API_BASE_URL` to the deployed Edge Function base ending in `/functions/v1/music-api`. A generic example is `https://<your-cloud-host>/functions/v1/music-api`.
 
-Catalog reads are public and rate-limited. Playlist and listening-history endpoints require that user's valid **XTPlayer account access token**:
+Catalog reads are public. Playlist and listening-history endpoints require that user's valid **XTPlayer account access token**. There is no separate developer API key or monthly account quota. A temporary abuse-prevention throttle remains at 60 requests per minute for authenticated accounts and 30 per minute for public requests.
 
 ```http
 Authorization: Bearer <XTPLAYER_ACCESS_TOKEN>
 ```
 
 Obtain the token from that user's signed-in XTPlayer session. Do not commit it, put it in a browser URL, or log it. Account tokens expire; on `401 unauthorized`, sign in again through XTPlayer and replace the token. This API does not issue developer API keys or refresh tokens. Do not configure one owner's token in a bot shared by many Telegram users: private endpoints would operate on that owner's account. A per-Telegram-user XTPlayer sign-in flow is not included.
+
+Signed-in users can copy their current account token from **Settings → Developer → Copy API Token**. The Settings page never displays the token value; use the copy control only in a trusted environment and keep the token private.
 
 ## Common response formats
 

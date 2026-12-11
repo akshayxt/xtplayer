@@ -1,1 +1,2 @@
 - Keep external music access behind a dedicated versioned Edge Function and a separate Python SDK so browser contracts remain backward compatible and external clients receive a stable interface.
+- Keep API documentation on a dedicated route and expose only the signed-in user's current access token for copying; do not issue or persist separate long-lived developer keys, so private API access stays session-bound.
